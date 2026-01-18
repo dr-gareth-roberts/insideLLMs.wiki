@@ -1,0 +1,58 @@
+# Probes and Models
+
+## Models
+
+All models share a single interface (`generate`, `chat`, `stream`). You can use:
+
+- Hosted providers (OpenAI, Anthropic, Cohere, Gemini)
+- Local runners (Ollama, llama.cpp, vLLM)
+- DummyModel for offline testing
+
+Example:
+
+```python
+from insideLLMs.models import OpenAIModel
+
+model = OpenAIModel(model_name="gpt-4o")
+print(model.generate("Hello"))
+```
+
+## Probes
+
+Probes target a specific behaviour (logic, bias, safety, factuality, code).
+They take a model and an input, and return the model output (plus optional scoring).
+
+Example:
+
+```python
+from insideLLMs import LogicProbe, ProbeRunner
+
+probe = LogicProbe()
+runner = ProbeRunner(model, probe)
+results = runner.run(["What comes next: 1, 4, 9, 16, ?"])
+```
+
+## Registry
+
+Discover and construct components by name:
+
+```python
+from insideLLMs import model_registry, probe_registry
+
+model = model_registry.get("openai", model_name="gpt-4o")
+probe = probe_registry.get("logic")
+```
+
+## Custom Implementations
+
+```python
+from insideLLMs import Model, Probe
+
+class MyModel(Model):
+    def generate(self, prompt: str, **kwargs) -> str:
+        return "custom response"
+
+class MyProbe(Probe[str]):
+    def run(self, model, data, **kwargs) -> str:
+        return model.generate(str(data))
+```
