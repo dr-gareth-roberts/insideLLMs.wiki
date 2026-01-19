@@ -4,6 +4,19 @@ insideLLMs is a cross-model behavioural probe harness for evaluating and compari
 It gives you a consistent interface for models and probes, plus optional utilities for
 benchmarking, safety checks, and reporting.
 
+## Docs Start Here
+
+If you are new, start with **Getting Started** and then move to **Harness** and
+**Results and Reports** once you have a baseline run.
+
+```mermaid
+flowchart LR
+  Run[Run / Harness] --> Validate[Validate Outputs]
+  Validate --> Report[Report]
+  Report --> Diff[Diff]
+  Diff --> Decide[Decide]
+```
+
 ## Quick Links
 
 - Getting Started: [Getting Started](Getting-Started)
