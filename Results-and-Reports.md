@@ -2,9 +2,10 @@
 
 ```mermaid
 flowchart LR
-  Run[Run/Harness] --> Records[records.jsonl]
-  Records --> Report[report.html + summary.json]
-  Records --> Diff[diff.json]
+  Run[Run/Harness] --> Validate[Validate]
+  Validate --> Report[Report]
+  Report --> Diff[Diff]
+  Diff --> Decide[Decide]
 ```
 
 ## records.jsonl
