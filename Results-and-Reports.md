@@ -1,5 +1,12 @@
 # Results and Reports
 
+```mermaid
+flowchart LR
+  Run[Run/Harness] --> Records[records.jsonl]
+  Records --> Report[report.html + summary.json]
+  Records --> Diff[diff.json]
+```
+
 ## records.jsonl
 
 Canonical run log: one JSON object per line, per example per model per probe.
@@ -23,6 +30,12 @@ This file is designed for downstream dashboards or quick checks in CI.
 
 A human-readable comparison report. If `plotly` is installed it is interactive;
 otherwise a basic HTML report is generated.
+
+## diff.json (DiffReport)
+
+`insidellms diff --format json --output diff.json` emits a machine-readable
+comparison with regressions, improvements, and change metadata. Use
+`insidellms schema DiffReport` to inspect the JSON Schema.
 
 ## CI gating (baseline vs candidate)
 

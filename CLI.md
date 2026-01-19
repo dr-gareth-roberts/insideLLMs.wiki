@@ -9,6 +9,13 @@ insidellms run experiment.yaml
 # Run a cross-model behavioural harness
 insidellms harness harness.yaml
 
+# Rebuild summary/report from records only
+insidellms report ./my_run
+
+# Diff two runs (text or JSON)
+insidellms diff ./baseline ./candidate --fail-on-regressions
+insidellms diff ./baseline ./candidate --format json --output diff.json
+
 # Quick smoke test
 insidellms quicktest "What is 2 + 2?" --model dummy
 
