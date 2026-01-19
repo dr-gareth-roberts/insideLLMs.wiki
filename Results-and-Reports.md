@@ -1,18 +1,18 @@
 # Results and Reports
 
-## results.jsonl
+## records.jsonl
 
-One JSON object per line, per example per model per probe. Typical fields:
+Canonical run log: one JSON object per line, per example per model per probe.
+For backwards compatibility, `results.jsonl` is kept as a symlink or copy.
 
-- `experiment_id`
-- `model_type`, `model_name`, `model_id`
-- `probe_type`, `probe_name`, `probe_category`
-- `dataset`, `dataset_format`
-- `example_index`
-- `input`, `output`
+Typical fields:
+
+- `model`, `probe`, `dataset`
+- `example_id`, `input`, `output`
 - `status`, `error`, `error_type`
-- `latency_ms`
+- `scores`, `primary_metric`, `latency_ms`
 - `started_at`, `completed_at`
+- `custom.harness.*` (for harness grouping metadata)
 
 ## summary.json
 
@@ -23,6 +23,23 @@ This file is designed for downstream dashboards or quick checks in CI.
 
 A human-readable comparison report. If `plotly` is installed it is interactive;
 otherwise a basic HTML report is generated.
+
+## CI gating (baseline vs candidate)
+
+1. Run and save a baseline once (commit the `records.jsonl` or store it as a CI artefact).
+2. Run a candidate in CI and rebuild report outputs from records.
+3. Gate on behaviour regressions using `diff --fail-on-regressions`.
+
+Example:
+
+```bash
+insidellms harness harness.yaml --run-dir ./runs/baseline
+insidellms report ./runs/baseline
+
+insidellms harness harness.yaml --run-dir ./runs/candidate
+insidellms report ./runs/candidate
+insidellms diff ./runs/baseline ./runs/candidate --fail-on-regressions
+```
 
 ## Tips
 
