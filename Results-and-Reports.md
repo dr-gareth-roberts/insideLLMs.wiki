@@ -27,6 +27,11 @@ Typical fields:
 Aggregates and confidence intervals (where possible), grouped by model and probe.
 This file is designed for downstream dashboards or quick checks in CI.
 
+## validate
+
+Use `insidellms validate ./run_dir` to check manifest and records against the output schema
+before reporting or diffing.
+
 ## report.html
 
 A human-readable comparison report. If `plotly` is installed it is interactive;

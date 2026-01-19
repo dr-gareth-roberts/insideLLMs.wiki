@@ -3,9 +3,11 @@
 The harness runs a cross-model, cross-probe sweep over a shared dataset.
 It produces three outputs:
 
-- `results.jsonl` per example per model per probe
+- `records.jsonl` per example per model per probe
 - `summary.json` with aggregates and confidence intervals
 - `report.html` for human-readable comparison
+
+For backwards compatibility, `results.jsonl` is kept alongside `records.jsonl`.
 
 ## Configuration
 
@@ -16,7 +18,7 @@ models:
       model_name: gpt-4o
   - type: anthropic
     args:
-      model_name: claude-3-opus-20240229
+      model_name: claude-opus-4-5-20251101
 probes:
   - type: logic
     args: {}

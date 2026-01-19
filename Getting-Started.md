@@ -6,16 +6,36 @@
 
 ## Install
 
+Not published on PyPI. Install from source:
+
 ```bash
-pip install insideLLMs
+git clone https://github.com/dr-gareth-roberts/insideLLMs.git
+cd insideLLMs
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+pip install -e ".[all]"
+```
+
+If you use [uv](https://github.com/astral-sh/uv):
+
+```bash
+uv pip install -e ".[all]"
 ```
 
 Optional extras:
 
 ```bash
-pip install insideLLMs[nlp]
-pip install insideLLMs[visualization]
-pip install insideLLMs[all]
+pip install -e ".[nlp]"
+pip install -e ".[visualization]"
+pip install -e ".[dev]"
+```
+
+## Quickstart (Run + Validate)
+
+```bash
+insidellms run config.yaml --run-dir ./my_run
+# Creates: ./my_run/manifest.json, ./my_run/records.jsonl, ./my_run/config.resolved.yaml
+insidellms validate ./my_run
 ```
 
 ## Quick Test (No API Keys)
@@ -51,9 +71,11 @@ insidellms harness harness.yaml
 ```
 
 You will get:
-- `results.jsonl` (one row per example per model per probe)
+- `records.jsonl` (one row per example per model per probe)
 - `summary.json` (aggregates and confidence intervals)
 - `report.html` (human-readable comparison)
+
+For backwards compatibility, `results.jsonl` is kept alongside `records.jsonl`.
 
 ## API Keys
 
